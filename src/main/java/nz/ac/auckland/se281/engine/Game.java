@@ -3,6 +3,7 @@ package nz.ac.auckland.se281.engine;
 import nz.ac.auckland.se281.cli.Utils;
 import nz.ac.auckland.se281.Main.Difficulty;
 import nz.ac.auckland.se281.cli.MessageCli;
+import nz.ac.auckland.se281.model.Colour;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -26,8 +27,6 @@ public class Game {
     // Display message for starting the current round
     MessageCli.START_ROUND.printMessage(this.currentRound, this.numRounds);
 
-    this.currentRound++;
-
     // Prints message asking human to input colours
     MessageCli.ASK_HUMAN_INPUT.printMessage();
 
@@ -36,6 +35,13 @@ public class Game {
       MessageCli.INVALID_HUMAN_INPUT.printMessage();
     }
 
+    // Prints the power colour if the round number is a multiple of 3
+    if (this.currentRound % 3 == 0) {
+      String powerColour = Colour.getRandomColourForPowerColour().toString();
+      MessageCli.PRINT_POWER_COLOUR.printMessage(powerColour);
+    }
+
+    this.currentRound++;
   }
 
   public void showStats() {}
