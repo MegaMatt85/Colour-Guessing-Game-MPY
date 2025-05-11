@@ -19,7 +19,7 @@ import org.junit.runners.Suite.SuiteClasses;
   // MainTest.Task3.class,
   // MainTest.Task4.class,
   // MainTest.Task5.class,
-  // MainTest.YourTests.class
+  MainTest.YourTests.class
 })
 public class MainTest {
 
@@ -1081,6 +1081,16 @@ public class MainTest {
     }
 
     @Test
-    public void yourtest() throws Exception {}
+    public void Matt_01_invalid_colours_1_input() throws Exception {
+      runCommands(
+          NEW_GAME + " EASY 7",
+          "myat", //
+          "play",
+          "This",
+          "That",
+          "G Y");
+      assertContains(INVALID_HUMAN_INPUT.getMessage());
+      assertContains(ASK_HUMAN_INPUT.getMessage());
+    }
   }
 }

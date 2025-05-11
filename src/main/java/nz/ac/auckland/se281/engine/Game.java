@@ -28,20 +28,23 @@ public class Game {
 
     this.currentRound++;
 
-    /*
-    valid colours: RED, GREEN, BLUE, YELLOW, R, G, B, Y
-    */
-
     // Prints message asking human to input colours
     MessageCli.ASK_HUMAN_INPUT.printMessage();
 
-    // Recieves inputted colours from the human
-    String input = Utils.scanner.nextLine();
+    Boolean invalidInputs = true;
+    while (invalidInputs) {
+      // Recieves inputted colours from the human
+      String input = Utils.scanner.nextLine();
 
+      // Stops printing error message when valid inputs entered
+      if (areColoursValid(input)) {
+        invalidInputs = false;
+        break;
+      }
 
-    if (!areColoursValid(input)) {
       // Prints error message for invalid colour inputs
       MessageCli.INVALID_HUMAN_INPUT.printMessage();
+      continue;
     }
 
   }
@@ -58,7 +61,7 @@ public class Game {
 
     // Checks if inputs are valid colours
     List<String> validColours = Arrays.asList("RED", "GREEN", "BLUE", "YELLOW", "R", "G", "B", "Y");
-    if ((input.length() == 2) 
+    if ((arguments.length == 2) 
       && (validColours.contains(arguments[0]))
       && (validColours.contains(arguments[1]))) {
       return true;
