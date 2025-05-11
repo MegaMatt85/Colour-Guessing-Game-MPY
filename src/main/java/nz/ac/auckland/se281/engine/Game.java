@@ -32,8 +32,17 @@ public class Game {
     valid colours: RED, GREEN, BLUE, YELLOW, R, G, B, Y
     */
 
-    // Recieves inputted colours from the human and checks if they are valid
+    // Prints message asking human to input colours
+    MessageCli.ASK_HUMAN_INPUT.printMessage();
+
+    // Recieves inputted colours from the human
     String input = Utils.scanner.nextLine();
+
+
+    if (!areColoursValid(input)) {
+      // Prints error message for invalid colour inputs
+      MessageCli.INVALID_HUMAN_INPUT.printMessage();
+    }
 
   }
 
