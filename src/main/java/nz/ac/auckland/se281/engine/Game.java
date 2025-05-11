@@ -31,7 +31,14 @@ public class Game {
     MessageCli.ASK_HUMAN_INPUT.printMessage();
 
     // Prints error message for invalid colour inputs until valid inputs entered
-    while (!areColoursValid()) {
+    while (true) {
+      // Recieves inputted colours from the human and checks if they are valid
+      String input = Utils.scanner.nextLine();
+      String[] colours = input.split(" ");
+      if (areColoursValid(colours)) {
+        break;
+      }
+
       MessageCli.INVALID_HUMAN_INPUT.printMessage();
     }
 
@@ -47,21 +54,17 @@ public class Game {
   public void showStats() {}
 
   // Checks if the user has inputted 2 valid colours
-  public boolean areColoursValid() {
-    // Recieves inputted colours from the human
-    String input = Utils.scanner.nextLine();
-
+  public boolean areColoursValid(String[] colours) {
     // Check that 2 arguments have been entered
-    String[] arguments = input.split(" ");
-    if (arguments.length != 2) {
+    if (colours.length != 2) {
       return false;
     }
 
     // Checks if inputs are valid colours
     List<String> validColours = Arrays.asList("RED", "GREEN", "BLUE", "YELLOW", "R", "G", "B", "Y");
-    if ((arguments.length == 2) 
-      && (validColours.contains(arguments[0]))
-      && (validColours.contains(arguments[1]))) {
+    if ((colours.length == 2) 
+      && (validColours.contains(colours[0]))
+      && (validColours.contains(colours[1]))) {
       return true;
     }
 
