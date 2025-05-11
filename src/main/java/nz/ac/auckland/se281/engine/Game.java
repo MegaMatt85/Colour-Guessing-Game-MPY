@@ -1,7 +1,11 @@
 package nz.ac.auckland.se281.engine;
 
+import nz.ac.auckland.se281.cli.Utils;
 import nz.ac.auckland.se281.Main.Difficulty;
 import nz.ac.auckland.se281.cli.MessageCli;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 
 public class Game {
   public static String AI_NAME = "HAL-9000";
@@ -23,7 +27,34 @@ public class Game {
     MessageCli.START_ROUND.printMessage(this.currentRound, this.numRounds);
 
     this.currentRound++;
+
+    /*
+    valid colours: RED, GREEN, BLUE, YELLOW, R, G, B, Y
+    */
+
+    // Recieves inputted colours from the human and checks if they are valid
+    String input = Utils.scanner.nextLine();
+
   }
 
   public void showStats() {}
+
+  // Checks if the user has inputted 2 valid colours
+  public boolean areColoursValid(String input) {
+    // Check that 2 arguments have been entered
+    String[] arguments = input.split(" ");
+    if (arguments.length != 2) {
+      return false;
+    }
+
+    // Checks if inputs are valid colours
+    List<String> validColours = Arrays.asList("RED", "GREEN", "BLUE", "YELLOW", "R", "G", "B", "Y");
+    if ((input.length() == 2) 
+      && (validColours.contains(arguments[0]))
+      && (validColours.contains(arguments[1]))) {
+      return true;
+    }
+
+    return false;
+  } 
 }
