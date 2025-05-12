@@ -47,7 +47,7 @@ public class Game {
     Colour clrChosenHuman;
     Colour clrGuessedHuman;
 
-    Colour powerColour;
+    Colour powerColour = null;
 
     // Prints error message for invalid colours until valid inputs entered
     while (true) {
@@ -83,10 +83,18 @@ public class Game {
     if (clrGuessedHuman.equals(clrChosenAI)) {
       // Gives the human a point if they guess the AI's chosen colour
       humanPoints++;
+      if (clrGuessedHuman.equals(powerColour)) {
+        // Gives the human another 2 points if their guessed colour is the power colour
+        humanPoints += 2;
+      }
     }
     if (clrGuessedAI.equals(clrChosenHuman)) {
       // Gives an AI a point if they guess the human's chosen colour
       AIPoints++;
+      if (clrGuessedAI.equals(powerColour)) {
+        // Gives the AI another 2 points if their guessed colour is the power colour
+        AIPoints += 2;
+      }
     }
 
     // Displays the human's and AI's points earned after the round
