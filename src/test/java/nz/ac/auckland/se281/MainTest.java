@@ -15,7 +15,7 @@ import org.junit.runners.Suite.SuiteClasses;
 @RunWith(Suite.class)
 @SuiteClasses({
   MainTest.Task1.class,
-  // MainTest.Task2.class,
+  MainTest.Task2.class,
   // MainTest.Task3.class,
   // MainTest.Task4.class,
   // MainTest.Task5.class,
@@ -1091,6 +1091,28 @@ public class MainTest {
           "G Y");
       assertContains(INVALID_HUMAN_INPUT.getMessage());
       assertContains(ASK_HUMAN_INPUT.getMessage());
+    }
+
+    @Test
+    public void Matt_02_colour_inputs_case_insensitive() throws Exception {
+      runCommands(
+          NEW_GAME + " EASY 1",
+          "Valerio", //
+          PLAY,
+          "gREen BLuE");
+      assertContains(PRINT_INFO_MOVE.getMessage("Valerio", "GREEN", "BLUE"));
+    }
+
+    @Test
+    public void Matt_03_input_wrong_no_colours() throws Exception {
+      runCommands(
+          NEW_GAME + " EASY 1",
+          "myat", //
+          PLAY,
+          "RED G BLUE",
+          "B G");
+      assertContainsAtRound(INVALID_HUMAN_INPUT.getMessage(), 1);
+      assertContainsAtRound(PRINT_INFO_MOVE.getMessage("myat", "BLUE", "GREEN"), 1);
     }
   }
 }

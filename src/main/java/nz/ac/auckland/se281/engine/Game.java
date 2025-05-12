@@ -1,6 +1,8 @@
 package nz.ac.auckland.se281.engine;
 
 import nz.ac.auckland.se281.cli.Utils;
+import nz.ac.auckland.se281.difficulties.AI;
+import nz.ac.auckland.se281.difficulties.AIFactory;
 import nz.ac.auckland.se281.Main.Difficulty;
 import nz.ac.auckland.se281.cli.MessageCli;
 import nz.ac.auckland.se281.model.Colour;
@@ -13,6 +15,7 @@ public class Game {
   private int numRounds;
   private int currentRound = 1;
   private String namePlayer;
+  private Difficulty difficulty;
 
   public Game() {}
 
@@ -22,6 +25,8 @@ public class Game {
     MessageCli.WELCOME_PLAYER.printMessage(this.namePlayer);
 
     this.numRounds = numRounds;
+
+    this.difficulty = difficulty;
   }
 
   public void play() {
@@ -31,13 +36,35 @@ public class Game {
     // Prints message asking human to input colours
     MessageCli.ASK_HUMAN_INPUT.printMessage();
 
-    // Prints error message for invalid colour inputs until valid inputs entered
+    /*
+    AI chooses their colour, strategy depends on if EASY/MEDIUM/HARD difficulty
+    1. Create classes for each AI difficulty
+      - create AI interface implemented by all AI difficulties
+      - ...
+    2. Create AI factory class
+      - include public static method to create coffee off of class
+      - decides which AI class to create depending on difficulty
+    3. Choose colour from within play() method e.g. AI.chooseColour(), returning 2 colours they choose
+    4. Print move info of the AI before human
+    */
+
+    // Create the AI
+    AI AI = AIFactory.createAI(this.difficulty);
+
+    // Produce the AI's chosen and guessed colours
+    Colour colourChosenAI = AI.chooseColour();
+    Colour colourGuessedAI = AI.guessColour();
+
+    // Prints the AI's move info
+    MessageCli.PRINT_INFO_MOVE.printMessage(Game.AI_NAME, colourChosenAI, colourGuessedAI);
+
+    // Prints error message for invalid colours until valid inputs entered
     while (true) {
       // Recieves inputted colours from the human and checks if they are valid
       String input = Utils.scanner.nextLine();
       String[] colours = input.split(" ");
 
-      // Prints a message for the colours the human chose
+      // Prints the human's move info
       if (areColoursValid(colours)) {
         String colourChosen = Colour.fromInput(colours[0]).toString();
         String colourGuessed = Colour.fromInput(colours[1]).toString();
