@@ -4,6 +4,7 @@ import nz.ac.auckland.se281.Main.Difficulty;
 
 public class AIFactory {
   public static AI createAI(Difficulty difficulty) {
+    // Returns the respective AI instance depending on the difficulty chosen
     switch (difficulty) {
       case EASY:
         Easy EasyAI = new Easy();
@@ -14,7 +15,6 @@ public class AIFactory {
         break;
       default:
         break;
-      
     }
     return null;
   }

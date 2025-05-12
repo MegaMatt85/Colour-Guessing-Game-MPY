@@ -36,27 +36,16 @@ public class Game {
     // Prints message asking human to input colours
     MessageCli.ASK_HUMAN_INPUT.printMessage();
 
-    /*
-    AI chooses their colour, strategy depends on if EASY/MEDIUM/HARD difficulty
-    1. Create classes for each AI difficulty
-      - create AI interface implemented by all AI difficulties
-      - ...
-    2. Create AI factory class
-      - include public static method to create coffee off of class
-      - decides which AI class to create depending on difficulty
-    3. Choose colour from within play() method e.g. AI.chooseColour(), returning 2 colours they choose
-    4. Print move info of the AI before human
-    */
-
-    // Create the AI
+    // Creates the AI (either Easy, medium, or hard)
     AI AI = AIFactory.createAI(this.difficulty);
 
-    // Produce the AI's chosen and guessed colours
-    Colour colourChosenAI = AI.chooseColour();
-    Colour colourGuessedAI = AI.guessColour();
+    // AI's chosen and guessed colours
+    Colour clrChosenAI = AI.chooseColour();
+    Colour clrGuessedAI = AI.guessColour();
 
-    // Prints the AI's move info
-    MessageCli.PRINT_INFO_MOVE.printMessage(Game.AI_NAME, colourChosenAI, colourGuessedAI);
+    // Human's chosen and guessed colours
+    Colour clrChosenHuman;
+    Colour clrGuessedHuman;
 
     // Prints error message for invalid colours until valid inputs entered
     while (true) {
@@ -64,16 +53,20 @@ public class Game {
       String input = Utils.scanner.nextLine();
       String[] colours = input.split(" ");
 
-      // Prints the human's move info
+      // Sets the Human's chosen and guessed colours
       if (areColoursValid(colours)) {
-        String colourChosen = Colour.fromInput(colours[0]).toString();
-        String colourGuessed = Colour.fromInput(colours[1]).toString();
-        MessageCli.PRINT_INFO_MOVE.printMessage(this.namePlayer, colourChosen, colourGuessed);
+        clrChosenHuman = Colour.fromInput(colours[0]);
+        clrGuessedHuman = Colour.fromInput(colours[1]);
         break;
       }
 
+      // Displays an error message if the human does not enter valid colours
       MessageCli.INVALID_HUMAN_INPUT.printMessage();
     }
+
+    // Displays the Human's and AI's move info
+    MessageCli.PRINT_INFO_MOVE.printMessage(Game.AI_NAME, clrChosenAI, clrGuessedAI);
+    MessageCli.PRINT_INFO_MOVE.printMessage(this.namePlayer, clrChosenHuman, clrGuessedHuman);
     
     // Prints the power colour if the round number is a multiple of 3
     if (this.currentRound % 3 == 0) {
@@ -85,7 +78,7 @@ public class Game {
   }
 
   public void showStats() {}
-
+  
   // Checks if the user has inputted 2 valid colours
   public boolean areColoursValid(String[] colours) {
     // Check that 2 arguments have been entered
@@ -101,5 +94,5 @@ public class Game {
     }
 
     return false;
-  } 
+  }
 }
