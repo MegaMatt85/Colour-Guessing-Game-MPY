@@ -47,13 +47,15 @@ public class Game {
     Colour clrChosenHuman;
     Colour clrGuessedHuman;
 
+    Colour powerColour;
+
     // Prints error message for invalid colours until valid inputs entered
     while (true) {
       // Recieves inputted colours from the human and checks if they are valid
       String input = Utils.scanner.nextLine();
       String[] colours = input.split(" ");
 
-      // Sets the Human's chosen and guessed colours
+      // Sets the human's chosen and guessed colours
       if (areColoursValid(colours)) {
         clrChosenHuman = Colour.fromInput(colours[0]);
         clrGuessedHuman = Colour.fromInput(colours[1]);
@@ -64,21 +66,38 @@ public class Game {
       MessageCli.INVALID_HUMAN_INPUT.printMessage();
     }
 
-    // Displays the Human's and AI's move info
+    // Displays the human's and AI's move info
     MessageCli.PRINT_INFO_MOVE.printMessage(Game.AI_NAME, clrChosenAI, clrGuessedAI);
     MessageCli.PRINT_INFO_MOVE.printMessage(this.namePlayer, clrChosenHuman, clrGuessedHuman);
-    
+
     // Prints the power colour if the round number is a multiple of 3
     if (this.currentRound % 3 == 0) {
-      String powerColour = Colour.getRandomColourForPowerColour().toString();
+      powerColour = Colour.getRandomColourForPowerColour();
       MessageCli.PRINT_POWER_COLOUR.printMessage(powerColour);
     }
+
+    int humanPoints = 0;
+    int AIPoints = 0;
+
+    // Allocates points earned this round to the AI and the human
+    if (clrGuessedHuman.equals(clrChosenAI)) {
+      // Gives the human a point if they guess the AI's chosen colour
+      humanPoints++;
+    }
+    if (clrGuessedAI.equals(clrChosenHuman)) {
+      // Gives an AI a point if they guess the human's chosen colour
+      AIPoints++;
+    }
+
+    // Displays the human's and AI's points earned after the round
+    MessageCli.PRINT_OUTCOME_ROUND.printMessage(this.namePlayer, humanPoints);
+    MessageCli.PRINT_OUTCOME_ROUND.printMessage(Game.AI_NAME, AIPoints);
 
     this.currentRound++;
   }
 
   public void showStats() {}
-  
+
   // Checks if the user has inputted 2 valid colours
   public boolean areColoursValid(String[] colours) {
     // Check that 2 arguments have been entered
