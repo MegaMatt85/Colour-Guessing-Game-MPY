@@ -6,7 +6,7 @@ import nz.ac.auckland.se281.strategies.Strategy;
 import nz.ac.auckland.se281.strategies.RandomStrategy;
 
 public class Easy implements AI {
-  private Strategy randomStrategy= new RandomStrategy();
+  private Strategy randomStrategy = new RandomStrategy();
   private ColourGetter colourGetter = new ColourGetter(this.randomStrategy);
 
   @Override

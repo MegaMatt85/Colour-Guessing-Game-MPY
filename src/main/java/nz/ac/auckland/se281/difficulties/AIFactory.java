@@ -15,7 +15,8 @@ public class AIFactory {
         Medium mediumAI = new Medium(stats);
         return mediumAI;
       case HARD:
-        break;
+        Hard hardAI = new Hard(stats);
+        return hardAI;
     }
     return null;
   }

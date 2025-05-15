@@ -9,7 +9,7 @@ import nz.ac.auckland.se281.strategies.Strategy;
 
 public class Medium implements AI {
   private GameStats stats;
-  private Strategy randomStrategy= new RandomStrategy();
+  private Strategy randomStrategy = new RandomStrategy();
   private Strategy avoidLastStrategy;
   private ColourGetter colourGetter = new ColourGetter(this.randomStrategy);
 
