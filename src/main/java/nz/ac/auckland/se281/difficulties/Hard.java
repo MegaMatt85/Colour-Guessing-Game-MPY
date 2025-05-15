@@ -17,14 +17,12 @@ public class Hard implements AI{
 
   @Override
   public Colour chooseColour() {
-    return Colour.BLUE;
-    //return this.colourGetter.getColour();
+    return this.colourGetter.getColour();
   }
 
   @Override
   public Colour guessColour() {
-    return Colour.BLUE;
-    //return this.colourGetter.getColour();
+    return this.colourGetter.getColour();
   }
   
 }
