@@ -10,27 +10,24 @@ import nz.ac.auckland.se281.model.Colour;
 public class Game {
   public static String AI_NAME = "HAL-9000";
   private int numRounds;
-  private int currentRound = 1;
+  private GameStats stats = new GameStats();
   private Human human;
   private Difficulty difficulty;
 
   public Game() {}
 
   public void newGame(Difficulty difficulty, int numRounds, String[] options) {
-    // Creates a human with the inputted name
     this.human = new Human(options[0]);
+    this.numRounds = numRounds;
+    this.difficulty = difficulty;
 
     // Displays a welcome message to the human
     MessageCli.WELCOME_PLAYER.printMessage(this.human.getName());
-
-    this.numRounds = numRounds;
-
-    this.difficulty = difficulty;
   }
 
   public void play() {
     // Display message for starting the current round
-    MessageCli.START_ROUND.printMessage(this.currentRound, this.numRounds);
+    MessageCli.START_ROUND.printMessage(this.stats.getRoundNo(), this.numRounds);
 
     // Prints message asking human to input colours
     MessageCli.ASK_HUMAN_INPUT.printMessage();
@@ -76,7 +73,8 @@ public class Game {
     MessageCli.PRINT_OUTCOME_ROUND.printMessage(this.human.getName(), humanPoints);
     MessageCli.PRINT_OUTCOME_ROUND.printMessage(Game.AI_NAME, AIPoints);
 
-    this.currentRound++;
+    this.stats.addHumanChosenClr(clrChosenHuman);
+    this.stats.incrementCurrentRound();
   }
 
   public void showStats() {}
@@ -86,7 +84,7 @@ public class Game {
     Colour powerColour = null;
 
     // Displays and returns the power colour
-    if (this.currentRound % 3 == 0) {
+    if (this.stats.getRoundNo() % 3 == 0) {
       powerColour = Colour.getRandomColourForPowerColour();
       MessageCli.PRINT_POWER_COLOUR.printMessage(powerColour);
     }
