@@ -1,5 +1,6 @@
 package nz.ac.auckland.se281.strategies;
 
+import java.util.List;
 import nz.ac.auckland.se281.engine.GameStats;
 import nz.ac.auckland.se281.model.Colour;
 
@@ -12,9 +13,13 @@ public class AvoidLastStrategy implements Strategy {
 
   @Override
   public Colour getColour() {
+    // Gets the last colour the human chose
+    List<Colour> chosenColours = this.stats.getHumanChosenClrs();
+    Colour lastChosenColour = chosenColours.get(0);
+
     // Returns a random colour
-    Colour colourChosen = Colour.getRandomColourForAi();
-    return colourChosen;
+    Colour colour = Colour.getRandomColourExcluding(lastChosenColour);
+    return colour;
   }
   
 }

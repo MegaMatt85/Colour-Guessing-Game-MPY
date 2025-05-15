@@ -6,10 +6,14 @@ import nz.ac.auckland.se281.model.Colour;
 
 public class GameStats {
   private int currentRound = 1;
-  private List<Colour> humanChosenColours = new ArrayList<>();
+  private List<Colour> humanChosenClrs = new ArrayList<>();
 
   public int getRoundNo() {
     return this.currentRound;
+  }
+
+  public List<Colour> getHumanChosenClrs() {
+    return this.humanChosenClrs;
   }
 
   public void incrementCurrentRound() {
@@ -17,7 +21,7 @@ public class GameStats {
   }
 
   public void addHumanChosenClr(Colour chosenColour) {
-    this.humanChosenColours.add(chosenColour);
+    this.humanChosenClrs.add(chosenColour);
   }
   
 }
