@@ -6,8 +6,8 @@ import nz.ac.auckland.se281.model.Colour;
 
 public class Human {
   private String name;
-  // private Colour chosenColour;
-  // private Colour guessedColour;
+  private Colour chosenColour;
+  private Colour guessedColour;
 
   public Human(String name) {
     this.name = name;
@@ -17,7 +17,7 @@ public class Human {
     return name;
   }
 
-  public Colour[] getColours() {
+  public void askColours() {
     // Prints error message for invalid colours until valid inputs entered
     while (true) {
       // Recieves inputted colours from the human and checks if they are valid
@@ -26,9 +26,10 @@ public class Human {
 
       // Sets the human's chosen and guessed colours
       if (areColoursValid(colours)) {
-        // this.chosenColour = Colour.fromInput(colours[0]);
-        // this.guessedColour = Colour.fromInput(colours[1]);
-        return new Colour[] {Colour.fromInput(colours[0]), Colour.fromInput(colours[1])};
+        this.chosenColour = Colour.fromInput(colours[0]);
+        this.guessedColour = Colour.fromInput(colours[1]);
+        break;
+        // return new Colour[] {Colour.fromInput(colours[0]), Colour.fromInput(colours[1])};
       }
 
       // Displays an error message if the human does not enter valid colours
@@ -38,13 +39,13 @@ public class Human {
     // return new Colour[] {this.chosenColour, this.guessedColour};
   }
 
-  // public Colour getChosenColour() {
-  //   return this.chosenColour;
-  // }
+  public Colour getChosenColour() {
+    return this.chosenColour;
+  }
 
-  // public Colour getGuessedColour() {
-  //   return this.guessedColour;
-  // }
+  public Colour getGuessedColour() {
+    return this.guessedColour;
+  }
 
   // Checks if the user has inputted 2 valid colours
   private boolean areColoursValid(String[] colours) {

@@ -38,9 +38,9 @@ public class Game {
     Colour clrGuessedAI = ai.guessColour();
 
     // Recieves the human's chosen and guessed colours
-    Colour[] humanColours = this.human.getColours();
-    Colour clrChosenHuman = humanColours[0];
-    Colour clrGuessedHuman = humanColours[1];
+    this.human.askColours();
+    Colour clrChosenHuman = this.human.getChosenColour();
+    Colour clrGuessedHuman = this.human.getGuessedColour();
 
     // Displays the human's and AI's move info
     MessageCli.PRINT_INFO_MOVE.printMessage(Game.AI_NAME, clrChosenAI, clrGuessedAI);
