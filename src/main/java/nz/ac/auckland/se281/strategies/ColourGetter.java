@@ -2,10 +2,10 @@ package nz.ac.auckland.se281.strategies;
 
 import nz.ac.auckland.se281.model.Colour;
 
-public class Strategise {
+public class ColourGetter {
   Strategy currentStrategy;
 
-  public Strategise(Strategy strategy) {
+  public ColourGetter(Strategy strategy) {
     this.currentStrategy = strategy;
   }
 
