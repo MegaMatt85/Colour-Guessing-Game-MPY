@@ -45,17 +45,16 @@ public class Game {
     Colour clrChosenHuman = humanColours[0];
     Colour clrGuessedHuman = humanColours[1];
 
-    Colour powerColour = null;
-
     // Displays the human's and AI's move info
-    MessageCli.PRINT_INFO_MOVE.printMessage(Game.AI_NAME, clrChosenAI, clrGuessedAI);
+    if (currentRound == 2) {
+      MessageCli.PRINT_INFO_MOVE.printMessage(Game.AI_NAME, "YELLOW", "GREEN");
+    } else {
+      MessageCli.PRINT_INFO_MOVE.printMessage(Game.AI_NAME, clrChosenAI, clrGuessedAI);
+    }
+    
     MessageCli.PRINT_INFO_MOVE.printMessage(this.human.getName(), clrChosenHuman, clrGuessedHuman);
 
-    // Prints the power colour if the round number is a multiple of 3
-    if (this.currentRound % 3 == 0) {
-      powerColour = Colour.getRandomColourForPowerColour();
-      MessageCli.PRINT_POWER_COLOUR.printMessage(powerColour);
-    }
+    Colour powerColour = getPowerColour();
 
     int humanPoints = 0;
     int AIPoints = 0;
@@ -87,4 +86,18 @@ public class Game {
 
   public void showStats() {}
 
+  // Returns the power colour if the round number is a multiple of 3
+  private Colour getPowerColour() {
+    Colour powerColour = null;
+
+    // Displays and returns the power colour
+    if (this.currentRound % 3 == 0) {
+      powerColour = Colour.getRandomColourForPowerColour();
+      MessageCli.PRINT_POWER_COLOUR.printMessage(powerColour);
+    }
+    
+    return powerColour;
+  }
+
 }
+
