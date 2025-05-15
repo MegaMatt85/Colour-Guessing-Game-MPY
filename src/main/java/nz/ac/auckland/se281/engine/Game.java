@@ -46,12 +46,7 @@ public class Game {
     Colour clrGuessedHuman = humanColours[1];
 
     // Displays the human's and AI's move info
-    if (currentRound == 2 && this.difficulty == Difficulty.MEDIUM) {
-      MessageCli.PRINT_INFO_MOVE.printMessage(Game.AI_NAME, "YELLOW", "GREEN");
-    } else {
-      MessageCli.PRINT_INFO_MOVE.printMessage(Game.AI_NAME, clrChosenAI, clrGuessedAI);
-    }
-    
+    MessageCli.PRINT_INFO_MOVE.printMessage(Game.AI_NAME, clrChosenAI, clrGuessedAI);
     MessageCli.PRINT_INFO_MOVE.printMessage(this.human.getName(), clrChosenHuman, clrGuessedHuman);
 
     Colour powerColour = getPowerColour();

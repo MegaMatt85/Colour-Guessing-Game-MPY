@@ -7,17 +7,16 @@ import nz.ac.auckland.se281.strategies.RandomStrategy;
 
 public class Easy implements AI {
   private Strategy randomStrategy= new RandomStrategy();
+  private ColourGetter colourGetter = new ColourGetter(this.randomStrategy);
 
   @Override
   public Colour chooseColour() {
-    ColourGetter colourGetter = new ColourGetter(this.randomStrategy);
-    return colourGetter.getColour();
+    return this.colourGetter.getColour();
   }
 
   @Override
   public Colour guessColour() {
-    ColourGetter colourGetter = new ColourGetter(this.randomStrategy);
-    return colourGetter.getColour();
+    return this.colourGetter.getColour();
   }
   
 }
