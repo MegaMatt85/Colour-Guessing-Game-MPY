@@ -1,13 +1,22 @@
 package nz.ac.auckland.se281.difficulties;
 
+import nz.ac.auckland.se281.engine.GameStats;
 import nz.ac.auckland.se281.model.Colour;
+import nz.ac.auckland.se281.strategies.AvoidLastStrategy;
 import nz.ac.auckland.se281.strategies.ColourGetter;
 import nz.ac.auckland.se281.strategies.RandomStrategy;
 import nz.ac.auckland.se281.strategies.Strategy;
 
 public class Medium implements AI {
+  private GameStats stats;
   private Strategy randomStrategy= new RandomStrategy();
+  private Strategy avoidLastStrategy;
   private ColourGetter colourGetter = new ColourGetter(this.randomStrategy);
+
+  public Medium(GameStats stats) {
+    this.stats = stats;
+    this.avoidLastStrategy = new AvoidLastStrategy(stats);
+  }
 
   @Override
   public Colour chooseColour() {
@@ -16,6 +25,13 @@ public class Medium implements AI {
 
   @Override
   public Colour guessColour() {
+    // Uses the Random strategy if on the first round
+    if (this.stats.getRoundNo() == 1) {
+      return this.colourGetter.getColour();
+    }
+
+    // Uses the AvoidLast strategy otherwise
+    this.colourGetter.setStrategy(avoidLastStrategy);
     return this.colourGetter.getColour();
   }
   

@@ -33,7 +33,7 @@ public class Game {
     MessageCli.ASK_HUMAN_INPUT.printMessage();
 
     // Creates the AI (Easy, medium, or hard) and recieves its chosen and guessed colours
-    AI ai = AIFactory.createAI(this.difficulty);
+    AI ai = AIFactory.createAI(this.difficulty, this.stats);
     Colour clrChosenAI = ai.chooseColour();
     Colour clrGuessedAI = ai.guessColour();
 
