@@ -11,11 +11,13 @@ public class Easy implements AI {
 
   @Override
   public Colour chooseColour() {
+    // Only uses the Random strategy
     return this.colourGetter.getColour();
   }
 
   @Override
   public Colour guessColour() {
+    // Only uses the Random strategy
     return this.colourGetter.getColour();
   }
   

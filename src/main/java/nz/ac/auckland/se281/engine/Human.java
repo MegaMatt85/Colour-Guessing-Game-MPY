@@ -18,6 +18,9 @@ public class Human {
   }
 
   public void askColours() {
+    // Prints message asking human to input colours
+    MessageCli.ASK_HUMAN_INPUT.printMessage();
+    
     // Prints error message for invalid colours until valid inputs entered
     while (true) {
       // Recieves inputted colours from the human and checks if they are valid

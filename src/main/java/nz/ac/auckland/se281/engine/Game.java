@@ -10,7 +10,7 @@ import nz.ac.auckland.se281.model.Colour;
 public class Game {
   public static String AI_NAME = "HAL-9000";
   private int numRounds;
-  private GameStats stats = new GameStats();
+  private GameStats stats;
   private Human human;
   private Difficulty difficulty;
 
@@ -20,6 +20,7 @@ public class Game {
     this.human = new Human(options[0]);
     this.numRounds = numRounds;
     this.difficulty = difficulty;
+    this.stats  = new GameStats();
 
     // Displays a welcome message to the human
     MessageCli.WELCOME_PLAYER.printMessage(this.human.getName());
@@ -28,9 +29,6 @@ public class Game {
   public void play() {
     // Display message for starting the current round
     MessageCli.START_ROUND.printMessage(this.stats.getRoundNo(), this.numRounds);
-
-    // Prints message asking human to input colours
-    MessageCli.ASK_HUMAN_INPUT.printMessage();
 
     // Creates the AI (Easy, medium, or hard) and recieves its chosen and guessed colours
     AI ai = AIFactory.createAI(this.difficulty, this.stats);

@@ -20,6 +20,7 @@ public class Medium implements AI {
 
   @Override
   public Colour chooseColour() {
+    // Only uses the Random strategy
     return this.colourGetter.getColour();
   }
 
