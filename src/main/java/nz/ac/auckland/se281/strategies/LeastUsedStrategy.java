@@ -5,15 +5,16 @@ import nz.ac.auckland.se281.model.Colour;
 
 public class LeastUsedStrategy implements Strategy{
   private GameStats stats;
-  /*RED, GREEN, BLUE, YELLOW (red highest priority*/
-  private Colour[] colourList = {Colour.RED, Colour.GREEN, Colour.BLUE, Colour.YELLOW};
+  private Colour[] colourOrder = {Colour.YELLOW, Colour.BLUE, Colour.GREEN, Colour.RED};
 
   public LeastUsedStrategy(GameStats stats) {
     this.stats = stats;
   }
 
+  // Returns the least used colour chosen by the human prioritising canonical order
   @Override
   public Colour getColour() {
+    // Array of the counts of each colour in the same order as colourOrder
     int[] countHumanChosenClrs = stats.getCountHumanClrs();
 
     int leastUsedIndex = 0;
@@ -22,14 +23,14 @@ public class LeastUsedStrategy implements Strategy{
     // Cycles through the count of each colour the human has chosen
     for (int count : countHumanChosenClrs) {
       // Updates the index for the human's least used colour
-      if (count < countHumanChosenClrs[leastUsedIndex]) {
+      if (count <= countHumanChosenClrs[leastUsedIndex]) {
         leastUsedIndex = i;
       }
+
       i++;
     }
 
     // Returns the colour corresponding to the index of the least used colour
-    return this.colourList[leastUsedIndex];
-  }
-  
+    return this.colourOrder[leastUsedIndex];
+  } 
 }

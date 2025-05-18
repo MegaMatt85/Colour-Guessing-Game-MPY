@@ -7,11 +7,11 @@ import nz.ac.auckland.se281.model.Colour;
 public class GameStats {
   private int currentRound = 1;
   private List<Colour> humanChosenClrs = new ArrayList<>();
-  private int[] countHumanChosenClrs = {0, 0, 0, 0};
-  int redIndex = 0;
-  int greenIndex = 1;
-  int blueIndex = 2;
-  int yellowIndex = 3;
+  //private int[] countHumanChosenClrs = {0, 0, 0, 0};
+  int countRed = 3;
+  int countGreen = 2;
+  int countBlue = 1;
+  int countYellow = 0;
 
   public int getRoundNo() {
     return this.currentRound;
@@ -31,25 +31,24 @@ public class GameStats {
     // Increments the count of the colour chosen
     switch(chosenColour) {
       case BLUE:
-        this.countHumanChosenClrs[this.blueIndex]++;
+        this.countBlue++;
         break;
       case GREEN:
-        this.countHumanChosenClrs[this.greenIndex]++;
+        this.countGreen++;
         break;
       case RED:
-        this.countHumanChosenClrs[this.redIndex]++;
+        this.countRed++;
         break;
       case YELLOW:
-        this.countHumanChosenClrs[this.yellowIndex]++;
+        this.countYellow++;
         break;
       default:
         break;
     }
   }
 
-  // Returns the least used colour chosen by the human prioritising 1st in canonical order
   public int[] getCountHumanClrs() {
-    return this.countHumanChosenClrs;
+    return new int[] {this.countYellow, this.countBlue, this.countGreen, this.countRed};
   }
   
 }
