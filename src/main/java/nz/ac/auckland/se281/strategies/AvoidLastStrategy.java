@@ -14,8 +14,9 @@ public class AvoidLastStrategy implements Strategy {
   @Override
   public Colour getColour() {
     // Gets the last colour the human chose
-    List<Colour> chosenColours = this.stats.getHumanChosenClrs();
-    Colour lastChosenColour = chosenColours.get(chosenColours.size() - 1);
+    // List<Colour> chosenColours = this.stats.getHumanChosenClrs();
+    // Colour lastChosenColour = chosenColours.get(chosenColours.size() - 1);
+    Colour lastChosenColour = this.stats.getHumanLastUsedClr();
 
     // Returns a random colour
     Colour colour = Colour.getRandomColourExcluding(lastChosenColour);

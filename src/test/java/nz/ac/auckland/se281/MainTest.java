@@ -1114,5 +1114,33 @@ public class MainTest {
       assertContainsAtRound(INVALID_HUMAN_INPUT.getMessage(), 1);
       assertContainsAtRound(PRINT_INFO_MOVE.getMessage("myat", "BLUE", "GREEN"), 1);
     }
+
+    @Test
+    public void Matt_04_four_rounds() throws Exception {
+      Utils.randomAi = new Random(27890);
+      Utils.randomPowerNumber = new Random(1);
+      runCommands(
+          NEW_GAME + " MEDIUM 6",
+          "Valerio", //
+          PLAY,
+          "R R",
+          PLAY, // in the second round the game should switch strategy
+          "G B",
+          PLAY,
+          "B B",
+          PLAY,
+          "Y B",
+          PLAY,
+          "Y B",
+          PLAY,
+          "Y B");
+      assertContainsAtRound(PRINT_INFO_MOVE.getMessage(AI_NAME, "BLUE", "BLUE"), 1);
+
+      assertContainsAtRound(PRINT_INFO_MOVE.getMessage(AI_NAME, "YELLOW", "YELLOW"), 2);
+
+      assertContainsAtRound(PRINT_INFO_MOVE.getMessage(AI_NAME, "YELLOW", "RED"), 3);
+
+      assertContainsAtRound(PRINT_INFO_MOVE.getMessage(AI_NAME, "BLUE", "RED"), 4);
+    }
   }
 }

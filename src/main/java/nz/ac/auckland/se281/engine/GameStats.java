@@ -1,12 +1,13 @@
 package nz.ac.auckland.se281.engine;
 
-import java.util.ArrayList;
-import java.util.List;
+// import java.util.ArrayList;
+// import java.util.List;
 import nz.ac.auckland.se281.model.Colour;
 
 public class GameStats {
   private int currentRound = 1;
-  private List<Colour> humanChosenClrs = new ArrayList<>();
+  //private List<Colour> humanChosenClrs = new ArrayList<>();
+  private Colour humanLastUsedClr;
   private Boolean aiLastRoundWon = false;
   int countRed = 0;
   int countGreen = 0;
@@ -17,8 +18,12 @@ public class GameStats {
     return this.currentRound;
   }
 
-  public List<Colour> getHumanChosenClrs() {
-    return this.humanChosenClrs;
+  // public List<Colour> getHumanChosenClrs() {
+  //   return this.humanChosenClrs;
+  // }
+
+  public Colour getHumanLastUsedClr() {
+    return this.humanLastUsedClr;
   }
 
   public Boolean getAiLastRoundWon() {
@@ -38,7 +43,8 @@ public class GameStats {
   }
 
   public void addHumanChosenClr(Colour chosenColour) {
-    this.humanChosenClrs.add(chosenColour);
+    //this.humanChosenClrs.add(chosenColour);
+    this.humanLastUsedClr = chosenColour;
     
     // Increments the count of the colour chosen
     switch(chosenColour) {
