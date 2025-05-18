@@ -11,11 +11,12 @@ public class Medium implements AI {
   private GameStats stats;
   private Strategy randomStrategy = new RandomStrategy();
   private Strategy avoidLastStrategy;
-  private ColourGetter colourGetter = new ColourGetter(this.randomStrategy);
+  private ColourGetter colourGetter = new ColourGetter(randomStrategy);
 
   @Override
   public Colour chooseColour() {
     // Only uses the Random strategy
+    this.colourGetter.setStrategy(randomStrategy);
     return this.colourGetter.getColour();
   }
 
@@ -23,6 +24,7 @@ public class Medium implements AI {
   public Colour guessColour() {
     // Uses the Random strategy if on the first round
     if (this.stats.getRoundNo() == 1) {
+      this.colourGetter.setStrategy(randomStrategy);
       return this.colourGetter.getColour();
     }
 

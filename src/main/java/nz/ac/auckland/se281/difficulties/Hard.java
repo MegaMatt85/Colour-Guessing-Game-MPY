@@ -14,12 +14,13 @@ public class Hard implements AI {
   private Strategy leastUsedStrategy;
   private Strategy lastUsedStrategy;
   private Strategy switchStrategy;
-  private ColourGetter colourGetter = new ColourGetter(this.randomStrategy);
+  private ColourGetter colourGetter = new ColourGetter(randomStrategy);
   private GameStats stats;
 
   @Override
   public Colour chooseColour() {
     // Only uses the Random strategy
+    this.colourGetter.setStrategy(randomStrategy);
     return this.colourGetter.getColour();
   }
 
