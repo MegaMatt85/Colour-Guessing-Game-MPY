@@ -7,10 +7,10 @@ import nz.ac.auckland.se281.model.Colour;
 public class GameStats {
   private int currentRound = 1;
   private List<Colour> humanChosenClrs = new ArrayList<>();
-  //private int[] countHumanChosenClrs = {0, 0, 0, 0};
-  int countRed = 3;
-  int countGreen = 2;
-  int countBlue = 1;
+  private Boolean aiLastRoundWon = false;
+  int countRed = 0;
+  int countGreen = 0;
+  int countBlue = 0;
   int countYellow = 0;
 
   public int getRoundNo() {
@@ -21,8 +21,20 @@ public class GameStats {
     return this.humanChosenClrs;
   }
 
+  public Boolean getAiLastRoundWon() {
+    return this.aiLastRoundWon;
+  }
+
   public void incrementCurrentRound() {
     this.currentRound++;
+  }
+
+  public void setAiWinStatus(int aiPoints) {
+    if (aiPoints > 0) {
+      this.aiLastRoundWon = true;
+    } else {
+      this.aiLastRoundWon = false;
+    }
   }
 
   public void addHumanChosenClr(Colour chosenColour) {
@@ -49,6 +61,5 @@ public class GameStats {
 
   public int[] getCountHumanClrs() {
     return new int[] {this.countYellow, this.countBlue, this.countGreen, this.countRed};
-  }
-  
+  }  
 }

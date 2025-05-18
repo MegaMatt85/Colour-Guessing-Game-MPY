@@ -13,6 +13,7 @@ public class Game {
   private GameStats stats;
   private Human human;
   private Difficulty difficulty;
+  AI ai;
 
   public Game() {}
 
@@ -20,20 +21,22 @@ public class Game {
     this.human = new Human(options[0]);
     this.numRounds = numRounds;
     this.difficulty = difficulty;
-    this.stats  = new GameStats();
+    this.stats = new GameStats();
+    this.ai = AIFactory.createAI(this.difficulty);
 
     // Displays a welcome message to the human
     MessageCli.WELCOME_PLAYER.printMessage(this.human.getName());
   }
 
   public void play() {
+    this.ai.updateStats(this.stats);
+    
     // Display message for starting the current round
     MessageCli.START_ROUND.printMessage(this.stats.getRoundNo(), this.numRounds);
 
     // Creates the AI (Easy, medium, or hard) and recieves its chosen and guessed colours
-    AI ai = AIFactory.createAI(this.difficulty, this.stats);
-    Colour clrChosenAI = ai.chooseColour();
-    Colour clrGuessedAI = ai.guessColour();
+    Colour clrChosenAI = this.ai.chooseColour();
+    Colour clrGuessedAI = this.ai.guessColour();
 
     // Recieves the human's chosen and guessed colours
     this.human.askColours();
@@ -47,7 +50,7 @@ public class Game {
     Colour powerColour = getPowerColour();
 
     int humanPoints = 0;
-    int AIPoints = 0;
+    int aiPoints = 0;
 
     // Allocates points earned this round to the AI and the human
     if (clrGuessedHuman.equals(clrChosenAI)) {
@@ -60,18 +63,19 @@ public class Game {
     }
     if (clrGuessedAI.equals(clrChosenHuman)) {
       // Gives an AI a point if they guess the human's chosen colour
-      AIPoints++;
+      aiPoints++;
       if (clrGuessedAI.equals(powerColour)) {
         // Gives the AI another 2 points if their guessed colour is the power colour
-        AIPoints += 2;
+        aiPoints += 2;
       }
     }
 
     // Displays the human's and AI's points earned after the round
     MessageCli.PRINT_OUTCOME_ROUND.printMessage(this.human.getName(), humanPoints);
-    MessageCli.PRINT_OUTCOME_ROUND.printMessage(Game.AI_NAME, AIPoints);
+    MessageCli.PRINT_OUTCOME_ROUND.printMessage(Game.AI_NAME, aiPoints);
 
     this.stats.addHumanChosenClr(clrChosenHuman);
+    this.stats.setAiWinStatus(aiPoints);
     this.stats.incrementCurrentRound();
   }
 
