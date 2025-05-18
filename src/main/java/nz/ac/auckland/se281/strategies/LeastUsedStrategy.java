@@ -1,5 +1,6 @@
 package nz.ac.auckland.se281.strategies;
 
+import java.util.List;
 import nz.ac.auckland.se281.engine.GameStats;
 import nz.ac.auckland.se281.model.Colour;
 
@@ -12,9 +13,7 @@ public class LeastUsedStrategy implements Strategy{
 
   @Override
   public Colour getColour() {
-    // Returns a random colour
-    Colour colour = Colour.getRandomColourForAi();
-    return colour;
+    return stats.getHumanLeastUsedClr();
   }
   
 }
