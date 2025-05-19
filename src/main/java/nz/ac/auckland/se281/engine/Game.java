@@ -31,10 +31,12 @@ public class Game {
   }
 
   public void play() {
+    // Display error message if game not started
     if (!this.gameStarted) {
       MessageCli.GAME_NOT_STARTED.printMessage();
       return;
     }
+
     this.ai.updateStats(this.stats);
     
     // Display message for starting the current round
@@ -85,7 +87,13 @@ public class Game {
     this.stats.incrementCurrentRound();
   }
 
-  public void showStats() {}
+  public void showStats() {
+    // Display error message if game not started
+    if (!this.gameStarted) {
+      MessageCli.GAME_NOT_STARTED.printMessage();
+      return;
+    }
+  }
 
   // Returns the power colour if the round number is a multiple of 3
   private Colour getPowerColour() {
