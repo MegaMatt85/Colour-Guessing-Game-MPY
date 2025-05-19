@@ -9,10 +9,10 @@ public class GameStats {
   //private List<Colour> humanChosenClrs = new ArrayList<>();
   private Colour humanLastUsedClr;
   private Boolean aiLastRoundWon = false;
-  int countRed = 0;
-  int countGreen = 0;
-  int countBlue = 0;
-  int countYellow = 0;
+  private int countRed = 0;
+  private int countGreen = 0;
+  private int countBlue = 0;
+  private int countYellow = 0;
 
   public int getRoundNo() {
     return this.currentRound;

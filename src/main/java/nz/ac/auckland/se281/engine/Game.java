@@ -10,6 +10,7 @@ import nz.ac.auckland.se281.model.Colour;
 public class Game {
   public static String AI_NAME = "HAL-9000";
   private int numRounds;
+  private boolean gameStarted = false;
   private GameStats stats;
   private Human human;
   private Difficulty difficulty;
@@ -23,12 +24,17 @@ public class Game {
     this.difficulty = difficulty;
     this.stats = new GameStats();
     this.ai = AIFactory.createAI(this.difficulty);
+    this.gameStarted = true;
 
     // Displays a welcome message to the human
     MessageCli.WELCOME_PLAYER.printMessage(this.human.getName());
   }
 
   public void play() {
+    if (!this.gameStarted) {
+      MessageCli.GAME_NOT_STARTED.printMessage();
+      return;
+    }
     this.ai.updateStats(this.stats);
     
     // Display message for starting the current round
