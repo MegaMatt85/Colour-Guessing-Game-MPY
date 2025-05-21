@@ -56,8 +56,8 @@ public class Human {
 
     // Checks if inputs are valid colours
     if ((colours.length == 2) 
-      && (Colour.fromInput(colours[0]) != null)
-      && (Colour.fromInput(colours[1]) != null)) {
+        && (Colour.fromInput(colours[0]) != null)
+        && (Colour.fromInput(colours[1]) != null)) {
       return true;
     }
 

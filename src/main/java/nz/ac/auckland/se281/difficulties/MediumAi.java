@@ -7,7 +7,7 @@ import nz.ac.auckland.se281.strategies.ColourGetter;
 import nz.ac.auckland.se281.strategies.RandomStrategy;
 import nz.ac.auckland.se281.strategies.Strategy;
 
-public class Medium implements AI {
+public class MediumAi implements Ai {
   private GameStats stats;
   private Strategy randomStrategy = new RandomStrategy();
   private Strategy avoidLastStrategy;
@@ -19,7 +19,7 @@ public class Medium implements AI {
     this.stats = stats;
     this.avoidLastStrategy = new AvoidLastStrategy(stats);
   }
-  
+
   @Override
   public Colour chooseColour() {
     // Only uses the Random strategy

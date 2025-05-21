@@ -20,6 +20,7 @@ public class GameStats {
   public int getRoundNo() {
     return this.currentRound;
   }
+
   public Colour getHumanLastUsedClr() {
     return this.humanLastUsedClr;
   }
@@ -59,7 +60,7 @@ public class GameStats {
     this.humanLastUsedClr = chosenColour;
     
     // Increments the count of the colour chosen
-    switch(chosenColour) {
+    switch (chosenColour) {
       case BLUE:
         this.countBlue++;
         break;

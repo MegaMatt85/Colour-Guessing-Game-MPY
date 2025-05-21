@@ -2,22 +2,22 @@ package nz.ac.auckland.se281.difficulties;
 
 import nz.ac.auckland.se281.Main.Difficulty;
 
-public class AIFactory {
+public class AiFactory {
   
-  public static AI createAI(Difficulty difficulty) {
+  public static Ai createAI(Difficulty difficulty) {
     // Returns the respective AI instance depending on the difficulty chosen
     switch (difficulty) {
       case EASY:
-        Easy easyAI = new Easy();
+        EasyAi easyAI = new EasyAi();
         return easyAI;
       case MEDIUM:
-        Medium mediumAI = new Medium();
+        MediumAi mediumAI = new MediumAi();
         return mediumAI;
       case HARD:
-        Hard hardAI = new Hard();
+        HardAi hardAI = new HardAi();
         return hardAI;
     }
-    
+
     return null;
   }
 }

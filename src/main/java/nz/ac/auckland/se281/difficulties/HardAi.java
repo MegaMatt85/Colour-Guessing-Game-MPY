@@ -8,7 +8,7 @@ import nz.ac.auckland.se281.strategies.LeastUsedStrategy;
 import nz.ac.auckland.se281.strategies.RandomStrategy;
 import nz.ac.auckland.se281.strategies.Strategy;
 
-public class Hard implements AI {
+public class HardAi implements Ai {
   private Strategy randomStrategy = new RandomStrategy();
   private Strategy avoidLastStrategy;
   private Strategy leastUsedStrategy;

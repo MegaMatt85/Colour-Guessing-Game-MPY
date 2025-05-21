@@ -3,7 +3,7 @@ package nz.ac.auckland.se281.strategies;
 import nz.ac.auckland.se281.engine.GameStats;
 import nz.ac.auckland.se281.model.Colour;
 
-public class LeastUsedStrategy implements Strategy{
+public class LeastUsedStrategy implements Strategy {
   private GameStats stats;
   private Colour[] colourOrder = {Colour.YELLOW, Colour.BLUE, Colour.GREEN, Colour.RED};
 

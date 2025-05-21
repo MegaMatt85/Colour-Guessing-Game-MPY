@@ -1,10 +1,10 @@
 package nz.ac.auckland.se281.engine;
 
-import nz.ac.auckland.se281.difficulties.AI;
-import nz.ac.auckland.se281.difficulties.AIFactory;
+import nz.ac.auckland.se281.difficulties.Ai;
+import nz.ac.auckland.se281.difficulties.AiFactory;
 import nz.ac.auckland.se281.Main.Difficulty;
-import nz.ac.auckland.se281.cli.MessageCli;
 import nz.ac.auckland.se281.model.Colour;
+import nz.ac.auckland.se281.cli.MessageCli;
 
 public class Game {
   public static String AI_NAME = "HAL-9000";
@@ -13,16 +13,14 @@ public class Game {
   private GameStats stats;
   private Human human;
   private Difficulty difficulty;
-  private AI ai;
-
-  public Game() {}
+  private Ai ai;
 
   public void newGame(Difficulty difficulty, int numRounds, String[] options) {
     this.human = new Human(options[0]);
     this.numRounds = numRounds;
     this.difficulty = difficulty;
     this.stats = new GameStats();
-    this.ai = AIFactory.createAI(this.difficulty);
+    this.ai = AiFactory.createAI(this.difficulty);
     this.gameStarted = true;
 
     // Displays a welcome message to the human
@@ -51,7 +49,7 @@ public class Game {
     Colour clrGuessedHuman = this.human.getGuessedColour();
 
     // Displays the human's and AI's move info
-    MessageCli.PRINT_INFO_MOVE.printMessage(Game.AI_NAME, clrChosenAI, clrGuessedAI);
+    MessageCli.PRINT_INFO_MOVE.printMessage(AI_NAME, clrChosenAI, clrGuessedAI);
     MessageCli.PRINT_INFO_MOVE.printMessage(
         this.human.getName(), clrChosenHuman, clrGuessedHuman);
 
@@ -81,7 +79,7 @@ public class Game {
     // Displays the human's and AI's points earned after the round
     MessageCli.PRINT_OUTCOME_ROUND.printMessage(
         this.human.getName(), humanPoints);
-    MessageCli.PRINT_OUTCOME_ROUND.printMessage(Game.AI_NAME, aiPoints);
+    MessageCli.PRINT_OUTCOME_ROUND.printMessage(AI_NAME, aiPoints);
 
     // Update current game statistics
     this.stats.addHumanChosenClr(clrChosenHuman);
@@ -106,7 +104,7 @@ public class Game {
     MessageCli.PRINT_PLAYER_POINTS.printMessage(
         this.human.getName(), this.stats.getHumanPoints());
     MessageCli.PRINT_PLAYER_POINTS.printMessage(
-        Game.AI_NAME, this.stats.getAiPoints());
+        AI_NAME, this.stats.getAiPoints());
   }
 
   // Returns the power colour if the round number is a multiple of 3
@@ -128,7 +126,7 @@ public class Game {
     MessageCli.PRINT_PLAYER_POINTS.printMessage(
         this.human.getName(), this.stats.getHumanPoints());
     MessageCli.PRINT_PLAYER_POINTS.printMessage(
-        Game.AI_NAME, this.stats.getAiPoints());
+        AI_NAME, this.stats.getAiPoints());
     MessageCli.PRINT_END_GAME.printMessage();
 
     if (this.stats.getHumanPoints() > this.stats.getAiPoints()) {
@@ -137,7 +135,7 @@ public class Game {
       
     } else if (this.stats.getHumanPoints() < this.stats.getAiPoints()) {
       // Prints for the AI winning if they have more points than the human
-      MessageCli.PRINT_WINNER_GAME.printMessage(Game.AI_NAME);
+      MessageCli.PRINT_WINNER_GAME.printMessage(AI_NAME);
 
     } else {
       // Prints for a tie if both players have the same number of points
