@@ -82,10 +82,24 @@ public class Game {
     MessageCli.PRINT_OUTCOME_ROUND.printMessage(this.human.getName(), humanPoints);
     MessageCli.PRINT_OUTCOME_ROUND.printMessage(Game.AI_NAME, aiPoints);
 
+    // Update current game statistics
     this.stats.addHumanChosenClr(clrChosenHuman);
     this.stats.addAiPoints(aiPoints);
     this.stats.addHumanPoints(humanPoints);
     this.stats.incrementCurrentRound();
+    if (this.stats.getRoundNo() > this.numRounds) {
+      MessageCli.PRINT_PLAYER_POINTS.printMessage(this.human.getName(), this.stats.getHumanPoints());
+      MessageCli.PRINT_PLAYER_POINTS.printMessage(Game.AI_NAME, this.stats.getAiPoints());
+      MessageCli.PRINT_END_GAME.printMessage();
+      if (this.stats.getHumanPoints() > this.stats.getAiPoints()) {
+        MessageCli.PRINT_WINNER_GAME.printMessage(this.human.getName());
+        
+      } else if (this.stats.getHumanPoints() < this.stats.getAiPoints()) {
+        MessageCli.PRINT_WINNER_GAME.printMessage(Game.AI_NAME);
+      } else {
+        MessageCli.PRINT_TIE_GAME.printMessage();
+      }
+    }
   }
 
   public void showStats() {
