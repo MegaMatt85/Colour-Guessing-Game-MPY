@@ -40,7 +40,7 @@ public class Hard implements AI {
 
     } else {
       // Change between LeastUsed & AvoidLast strategy from round 4 onward
-      if (this.stats.getAiLastRoundWon()) {
+      if (this.stats.getAiWinStatus()) {
         // Uses last used strategy if won last round
         this.colourGetter.setStrategy(lastUsedStrategy);
 

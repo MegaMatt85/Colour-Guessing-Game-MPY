@@ -6,7 +6,8 @@ import nz.ac.auckland.se281.model.Colour;
 
 public class GameStats {
   private int currentRound = 1;
-  //private List<Colour> humanChosenClrs = new ArrayList<>();
+  private int aiPoints = 0;
+  private int humanPoints = 0;
   private Colour humanLastUsedClr;
   private Boolean aiLastRoundWon = false;
   private int countRed = 0;
@@ -14,27 +15,12 @@ public class GameStats {
   private int countBlue = 0;
   private int countYellow = 0;
 
-  public int getRoundNo() {
-    return this.currentRound;
-  }
-
-  // public List<Colour> getHumanChosenClrs() {
-  //   return this.humanChosenClrs;
-  // }
-
-  public Colour getHumanLastUsedClr() {
-    return this.humanLastUsedClr;
-  }
-
-  public Boolean getAiLastRoundWon() {
-    return this.aiLastRoundWon;
-  }
-
   public void incrementCurrentRound() {
     this.currentRound++;
   }
 
-  public void setAiWinStatus(int aiPoints) {
+  public void addAiPoints(int aiPoints) {
+    this.aiPoints += aiPoints;
     if (aiPoints > 0) {
       this.aiLastRoundWon = true;
     } else {
@@ -42,8 +28,11 @@ public class GameStats {
     }
   }
 
+  public void addHumanPoints(int humanPoints) {
+    this.humanPoints += humanPoints;
+  }
+
   public void addHumanChosenClr(Colour chosenColour) {
-    //this.humanChosenClrs.add(chosenColour);
     this.humanLastUsedClr = chosenColour;
     
     // Increments the count of the colour chosen
@@ -67,5 +56,24 @@ public class GameStats {
 
   public int[] getCountHumanClrs() {
     return new int[] {this.countYellow, this.countBlue, this.countGreen, this.countRed};
-  }  
+  }
+
+  public int getRoundNo() {
+    return this.currentRound;
+  }
+  public Colour getHumanLastUsedClr() {
+    return this.humanLastUsedClr;
+  }
+
+  public Boolean getAiWinStatus() {
+    return this.aiLastRoundWon;
+  }
+
+  public int getHumanPoints() {
+    return this.humanPoints;
+  }
+
+  public int getAiPoints() {
+    return this.aiPoints;
+  }
 }

@@ -83,7 +83,8 @@ public class Game {
     MessageCli.PRINT_OUTCOME_ROUND.printMessage(Game.AI_NAME, aiPoints);
 
     this.stats.addHumanChosenClr(clrChosenHuman);
-    this.stats.setAiWinStatus(aiPoints);
+    this.stats.addAiPoints(aiPoints);
+    this.stats.addHumanPoints(humanPoints);
     this.stats.incrementCurrentRound();
   }
 
@@ -93,6 +94,10 @@ public class Game {
       MessageCli.GAME_NOT_STARTED.printMessage();
       return;
     }
+
+    // Print the total points earned by each player this game
+    MessageCli.PRINT_PLAYER_POINTS.printMessage(this.human.getName(), this.stats.getHumanPoints());
+    MessageCli.PRINT_PLAYER_POINTS.printMessage(Game.AI_NAME, this.stats.getAiPoints());
   }
 
   // Returns the power colour if the round number is a multiple of 3
