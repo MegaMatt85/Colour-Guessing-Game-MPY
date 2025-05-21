@@ -11,6 +11,11 @@ public class Easy implements AI {
   private ColourGetter colourGetter = new ColourGetter(randomStrategy);
 
   @Override
+  public void updateStats(GameStats stats) {
+    return;
+  }
+  
+  @Override
   public Colour chooseColour() {
     // Only uses the Random strategy
     return this.colourGetter.getColour();
@@ -21,10 +26,4 @@ public class Easy implements AI {
     // Only uses the Random strategy
     return this.colourGetter.getColour();
   }
-
-  @Override
-  public void updateStats(GameStats stats) {
-    return;
-  }
-  
 }

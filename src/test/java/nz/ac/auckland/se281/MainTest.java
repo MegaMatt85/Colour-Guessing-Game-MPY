@@ -1253,5 +1253,43 @@ public class MainTest {
         
       assertContains(MessageCli.GAME_NOT_STARTED.getMessage());
     }
+
+    @Test
+    public void Matt_10_hard_switch_to_avoid_last() throws Exception {
+      Utils.randomAi = new Random(27890);
+      Utils.randomPowerNumber = new Random(1);
+      // RED>GREEN>BLUE>YELLOW
+      runCommands(
+          NEW_GAME + " hard 5",
+          "myat",
+          PLAY,
+          "y R",
+          PLAY, 
+          "b b", 
+          PLAY, // in the third round the game should switch strategy to leastUsed = RED
+          "g Y", // AI loses
+          PLAY, // AI switches to AvoidLast != GREEN (LeastUsed = GREEN)
+          "b r", // AI loses
+          PLAY, // AI switches back to least used = GREEN
+          "b r");
+        
+      assertContainsAtRound(PRINT_INFO_MOVE.getMessage(AI_NAME, "YELLOW", "RED"), 3);
+      assertDoesNotContainAtRound(PRINT_INFO_MOVE.getMessage(AI_NAME, "RED", "GREEN"), 4);
+      assertContainsAtRound(PRINT_INFO_MOVE.getMessage(AI_NAME, "YELLOW", "RED"), 5);
+    }
+
+    @Test
+    public void Matt_11_show_stats_game_not_finished() throws Exception {
+      Utils.randomAi = new Random(27890);
+      Utils.randomPowerNumber = new Random(1);
+      runCommands(
+          NEW_GAME + " hard 1",
+          "myat",
+          PLAY,
+          "y R",
+          SHOW_STATS);
+        
+      assertContains(MessageCli.GAME_NOT_STARTED.getMessage());
+    }
   }
 }

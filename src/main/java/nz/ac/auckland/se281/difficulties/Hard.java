@@ -18,12 +18,21 @@ public class Hard implements AI {
   private GameStats stats;
 
   @Override
+  public void updateStats(GameStats stats) {
+    // Updates the strategies with the latest game statistics
+    this.stats = stats;
+    this.avoidLastStrategy = new AvoidLastStrategy(stats);
+    this.leastUsedStrategy = new LeastUsedStrategy(stats);
+  }
+
+  @Override
   public Colour chooseColour() {
     // Only uses the Random strategy
     this.colourGetter.setStrategy(randomStrategy);
     return this.colourGetter.getColour();
   }
 
+  //
   @Override
   public Colour guessColour() {
     int roundNo = this.stats.getRoundNo();
@@ -57,13 +66,5 @@ public class Hard implements AI {
     }
 
     return this.colourGetter.getColour();
-  }
-
-  @Override
-  public void updateStats(GameStats stats) {
-    // Updates the strategies with the latest game statistics
-    this.stats = stats;
-    this.avoidLastStrategy = new AvoidLastStrategy(stats);
-    this.leastUsedStrategy = new LeastUsedStrategy(stats);
   }
 }

@@ -41,7 +41,7 @@ public class Game {
     // Display message for starting the current round
     MessageCli.START_ROUND.printMessage(this.stats.getRoundNo(), this.numRounds);
 
-    // Creates the AI (Easy, medium, or hard) and recieves its chosen and guessed colours
+    // Recieves the AI's chosen and guessed colours
     Colour clrChosenAI = this.ai.chooseColour();
     Colour clrGuessedAI = this.ai.guessColour();
 
@@ -52,7 +52,8 @@ public class Game {
 
     // Displays the human's and AI's move info
     MessageCli.PRINT_INFO_MOVE.printMessage(Game.AI_NAME, clrChosenAI, clrGuessedAI);
-    MessageCli.PRINT_INFO_MOVE.printMessage(this.human.getName(), clrChosenHuman, clrGuessedHuman);
+    MessageCli.PRINT_INFO_MOVE.printMessage(
+        this.human.getName(), clrChosenHuman, clrGuessedHuman);
 
     Colour powerColour = getPowerColour();
 
@@ -64,21 +65,22 @@ public class Game {
       // Gives the human a point if they guess the AI's chosen colour
       humanPoints++;
       if (clrGuessedHuman.equals(powerColour)) {
-        // Gives the human another 2 points if their guessed colour is the power colour
+        // Gives the human 2 more points if they guess the power colour
         humanPoints += 2;
       }
     }
     if (clrGuessedAI.equals(clrChosenHuman)) {
-      // Gives an AI a point if they guess the human's chosen colour
+      // Gives the AI a point if they guess the human's chosen colour
       aiPoints++;
       if (clrGuessedAI.equals(powerColour)) {
-        // Gives the AI another 2 points if their guessed colour is the power colour
+        // Gives the AI 2 more points if they guess the power colour
         aiPoints += 2;
       }
     }
 
     // Displays the human's and AI's points earned after the round
-    MessageCli.PRINT_OUTCOME_ROUND.printMessage(this.human.getName(), humanPoints);
+    MessageCli.PRINT_OUTCOME_ROUND.printMessage(
+        this.human.getName(), humanPoints);
     MessageCli.PRINT_OUTCOME_ROUND.printMessage(Game.AI_NAME, aiPoints);
 
     // Update current game statistics
@@ -87,6 +89,7 @@ public class Game {
     this.stats.addHumanPoints(humanPoints);
     this.stats.incrementCurrentRound();
 
+    // Displays the game over messages if the round number has been reached
     if (this.stats.getRoundNo() > this.numRounds) {
       this.announceWinner();
     }
@@ -100,8 +103,10 @@ public class Game {
     }
 
     // Print the total points earned by each player this game
-    MessageCli.PRINT_PLAYER_POINTS.printMessage(this.human.getName(), this.stats.getHumanPoints());
-    MessageCli.PRINT_PLAYER_POINTS.printMessage(Game.AI_NAME, this.stats.getAiPoints());
+    MessageCli.PRINT_PLAYER_POINTS.printMessage(
+        this.human.getName(), this.stats.getHumanPoints());
+    MessageCli.PRINT_PLAYER_POINTS.printMessage(
+        Game.AI_NAME, this.stats.getAiPoints());
   }
 
   // Returns the power colour if the round number is a multiple of 3
@@ -120,8 +125,10 @@ public class Game {
   // Displays the game over messages
   private void announceWinner() {
     // Prints the total points earned by each player and the game over message
-    MessageCli.PRINT_PLAYER_POINTS.printMessage(this.human.getName(), this.stats.getHumanPoints());
-    MessageCli.PRINT_PLAYER_POINTS.printMessage(Game.AI_NAME, this.stats.getAiPoints());
+    MessageCli.PRINT_PLAYER_POINTS.printMessage(
+        this.human.getName(), this.stats.getHumanPoints());
+    MessageCli.PRINT_PLAYER_POINTS.printMessage(
+        Game.AI_NAME, this.stats.getAiPoints());
     MessageCli.PRINT_END_GAME.printMessage();
 
     if (this.stats.getHumanPoints() > this.stats.getAiPoints()) {

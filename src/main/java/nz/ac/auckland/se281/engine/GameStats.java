@@ -1,14 +1,13 @@
 package nz.ac.auckland.se281.engine;
 
-import nz.ac.auckland.se281.cli.MessageCli;
 import nz.ac.auckland.se281.model.Colour;
 
 public class GameStats {
+  private Colour humanLastUsedClr;
+  private Boolean aiLastRoundWon = false;
   private int currentRound = 1;
   private int aiPoints = 0;
   private int humanPoints = 0;
-  private Colour humanLastUsedClr;
-  private Boolean aiLastRoundWon = false;
   private int countRed = 0;
   private int countGreen = 0;
   private int countBlue = 0;
@@ -43,6 +42,8 @@ public class GameStats {
 
   public void addAiPoints(int aiPoints) {
     this.aiPoints += aiPoints;
+
+    // Updates the AI's win status depending on if it earned points last round
     if (aiPoints > 0) {
       this.aiLastRoundWon = true;
     } else {

@@ -14,6 +14,13 @@ public class Medium implements AI {
   private ColourGetter colourGetter = new ColourGetter(randomStrategy);
 
   @Override
+  public void updateStats(GameStats stats) {
+    // Updates the strategies with the latest game statistics
+    this.stats = stats;
+    this.avoidLastStrategy = new AvoidLastStrategy(stats);
+  }
+  
+  @Override
   public Colour chooseColour() {
     // Only uses the Random strategy
     this.colourGetter.setStrategy(randomStrategy);
@@ -32,12 +39,4 @@ public class Medium implements AI {
     this.colourGetter.setStrategy(avoidLastStrategy);
     return this.colourGetter.getColour();
   }
-
-  @Override
-  public void updateStats(GameStats stats) {
-    // Updates the strategies with the latest game statistics
-    this.stats = stats;
-    this.avoidLastStrategy = new AvoidLastStrategy(stats);
-  }
-  
 }
