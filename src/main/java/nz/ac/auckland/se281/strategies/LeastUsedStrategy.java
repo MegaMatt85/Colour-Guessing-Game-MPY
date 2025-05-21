@@ -14,15 +14,15 @@ public class LeastUsedStrategy implements Strategy{
   // Returns the least used colour chosen by the human prioritising canonical order
   @Override
   public Colour getColour() {
-    // Array of the counts of each colour in the same order as colourOrder
+    // Array of the counts for each colour in the same order as colourOrder
     int[] countHumanChosenClrs = stats.getCountHumanClrs();
-
+    
     int leastUsedIndex = 0;
     int i = 0;
 
     // Cycles through the count of each colour the human has chosen
     for (int count : countHumanChosenClrs) {
-      // Updates the index for the human's least used colour
+      // changes the human's least used colour index if less used or higher priority
       if (count <= countHumanChosenClrs[leastUsedIndex]) {
         leastUsedIndex = i;
       }

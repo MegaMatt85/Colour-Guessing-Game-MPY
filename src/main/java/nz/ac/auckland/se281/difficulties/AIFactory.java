@@ -17,6 +17,7 @@ public class AIFactory {
         Hard hardAI = new Hard();
         return hardAI;
     }
+    
     return null;
   }
 }

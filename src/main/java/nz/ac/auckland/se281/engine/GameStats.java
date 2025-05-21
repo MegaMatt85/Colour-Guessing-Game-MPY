@@ -1,8 +1,6 @@
 package nz.ac.auckland.se281.engine;
 
 import nz.ac.auckland.se281.cli.MessageCli;
-// import java.util.ArrayList;
-// import java.util.List;
 import nz.ac.auckland.se281.model.Colour;
 
 public class GameStats {
@@ -15,6 +13,29 @@ public class GameStats {
   private int countGreen = 0;
   private int countBlue = 0;
   private int countYellow = 0;
+
+  public int[] getCountHumanClrs() {
+    return new int[] {this.countYellow, this.countBlue, this.countGreen, this.countRed};
+  }
+
+  public int getRoundNo() {
+    return this.currentRound;
+  }
+  public Colour getHumanLastUsedClr() {
+    return this.humanLastUsedClr;
+  }
+
+  public Boolean getAiWinStatus() {
+    return this.aiLastRoundWon;
+  }
+
+  public int getHumanPoints() {
+    return this.humanPoints;
+  }
+
+  public int getAiPoints() {
+    return this.aiPoints;
+  }
 
   public void incrementCurrentRound() {
     this.currentRound++;
@@ -53,28 +74,5 @@ public class GameStats {
       default:
         break;
     }
-  }
-
-  public int[] getCountHumanClrs() {
-    return new int[] {this.countYellow, this.countBlue, this.countGreen, this.countRed};
-  }
-
-  public int getRoundNo() {
-    return this.currentRound;
-  }
-  public Colour getHumanLastUsedClr() {
-    return this.humanLastUsedClr;
-  }
-
-  public Boolean getAiWinStatus() {
-    return this.aiLastRoundWon;
-  }
-
-  public int getHumanPoints() {
-    return this.humanPoints;
-  }
-
-  public int getAiPoints() {
-    return this.aiPoints;
   }
 }

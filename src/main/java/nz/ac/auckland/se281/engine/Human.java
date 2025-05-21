@@ -16,6 +16,14 @@ public class Human {
   public String getName() {
     return name;
   }
+  
+  public Colour getChosenColour() {
+    return this.chosenColour;
+  }
+
+  public Colour getGuessedColour() {
+    return this.guessedColour;
+  }
 
   public void askColours() {
     // Prints message asking human to input colours
@@ -32,22 +40,11 @@ public class Human {
         this.chosenColour = Colour.fromInput(colours[0]);
         this.guessedColour = Colour.fromInput(colours[1]);
         break;
-        // return new Colour[] {Colour.fromInput(colours[0]), Colour.fromInput(colours[1])};
       }
 
       // Displays an error message if the human does not enter valid colours
       MessageCli.INVALID_HUMAN_INPUT.printMessage();
     }
-
-    // return new Colour[] {this.chosenColour, this.guessedColour};
-  }
-
-  public Colour getChosenColour() {
-    return this.chosenColour;
-  }
-
-  public Colour getGuessedColour() {
-    return this.guessedColour;
   }
 
   // Checks if the user has inputted 2 valid colours

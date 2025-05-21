@@ -35,6 +35,7 @@ public class Medium implements AI {
 
   @Override
   public void updateStats(GameStats stats) {
+    // Updates the strategies with the latest game statistics
     this.stats = stats;
     this.avoidLastStrategy = new AvoidLastStrategy(stats);
   }

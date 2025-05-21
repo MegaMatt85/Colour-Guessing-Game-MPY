@@ -4,6 +4,8 @@ import static nz.ac.auckland.se281.Main.Command.*;
 import static nz.ac.auckland.se281.cli.MessageCli.*;
 
 import java.util.Random;
+
+import nz.ac.auckland.se281.cli.MessageCli;
 import nz.ac.auckland.se281.cli.Utils;
 import org.junit.FixMethodOrder;
 import org.junit.Test;
@@ -1141,6 +1143,115 @@ public class MainTest {
       assertContainsAtRound(PRINT_INFO_MOVE.getMessage(AI_NAME, "YELLOW", "RED"), 3);
 
       assertContainsAtRound(PRINT_INFO_MOVE.getMessage(AI_NAME, "BLUE", "RED"), 4);
+    }
+
+    @Test
+    public void Matt_05_easy_new_game_round_2() throws Exception {
+      Utils.randomAi = new Random(27890);
+      Utils.randomPowerNumber = new Random(1);
+      runCommands(
+          NEW_GAME + " Easy 3",
+          "myat", //
+          PLAY,
+          "R R",
+          PLAY, // in the second round the game should switch strategy
+          "G B",
+          NEW_GAME + " Easy 4",
+          "myat", //
+          PLAY,
+          "R R",
+          SHOW_STATS);
+      assertContains("round 1 of 4");
+      assertContains("0 point");
+    }
+
+    @Test
+    public void Matt_06_medium_new_game_round_4() throws Exception {
+      Utils.randomAi = new Random(27890);
+      Utils.randomPowerNumber = new Random(1);
+      runCommands(
+          NEW_GAME + " Easy 5",
+          "myat", //
+          PLAY,
+          "R R",
+          PLAY, // in the second round the game should switch strategy
+          "G B",
+          NEW_GAME + " Medium 4",
+          "myaaaat", //
+          PLAY,
+          "R R",
+          SHOW_STATS,
+          PLAY,
+          "R R");
+      assertContains("round 1 of 4");
+      assertContains("0 point");
+    }
+
+    @Test
+    public void Matt_07_hard_correct_strategy_1() throws Exception {
+      Utils.randomAi = new Random(27890);
+      Utils.randomPowerNumber = new Random(1);
+      // RED>GREEN>BLUE>YELLOW
+      runCommands(
+          NEW_GAME + " hard 5",
+          "myat",
+          PLAY,
+          "y R",
+          PLAY, 
+          "b R", 
+          PLAY, // in the third round the game should switch strategy to leastUsed = RED
+          "r Y", // AI wins
+          PLAY, // AI continues to use LeastUsed = GREEN
+          "g r",
+          PLAY, // AI continues to use LeastUsed = RED
+          "g r");
+        
+      assertContainsAtRound(PRINT_INFO_MOVE.getMessage(AI_NAME, "YELLOW", "RED"), 3);
+      assertContainsAtRound(PRINT_INFO_MOVE.getMessage(AI_NAME, "BLUE", "GREEN"), 4);
+      assertContainsAtRound(PRINT_INFO_MOVE.getMessage(AI_NAME, "BLUE", "RED"), 5);
+    }
+
+    @Test
+    public void Matt_08_hard_reset_new_game() throws Exception {
+      Utils.randomAi = new Random(27890);
+      Utils.randomPowerNumber = new Random(1);
+      // RED>GREEN>BLUE>YELLOW
+      runCommands(
+          NEW_GAME + " hard 5",
+          "myat",
+          PLAY,
+          "y R",
+          PLAY, 
+          "b R", 
+          PLAY, // in the third round the game should switch strategy to leastUsed = RED
+          "r Y", // AI wins
+          PLAY, // AI continues to use LeastUsed = GREEN
+          "g r",
+          NEW_GAME + " hard 5",
+          "myart",
+          PLAY, // AI uses Random
+          "g r",
+          NEW_GAME + " medium 5",
+          "myaaaat",
+          PLAY, // AI uses Random
+          "g r");
+        
+      assertContainsAtRound(PRINT_INFO_MOVE.getMessage(AI_NAME, "YELLOW", "RED"), 3);
+      assertContainsAtRound(PRINT_INFO_MOVE.getMessage(AI_NAME, "BLUE", "GREEN"), 4);
+    }
+
+    @Test
+    public void Matt_09_play_after_game_finish() throws Exception {
+      Utils.randomAi = new Random(27890);
+      Utils.randomPowerNumber = new Random(1);
+      runCommands(
+          NEW_GAME + " hard 1",
+          "myat",
+          PLAY,
+          "y R",
+          PLAY);
+        
+      assertContains(MessageCli.GAME_NOT_STARTED.getMessage());
     }
   }
 }

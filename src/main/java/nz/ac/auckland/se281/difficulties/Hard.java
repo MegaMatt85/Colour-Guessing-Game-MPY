@@ -30,6 +30,7 @@ public class Hard implements AI {
     
     if (roundNo < 3) {
       // Use Random strategy if on round 1 or 2
+      this.colourGetter.setStrategy(randomStrategy);
       return this.colourGetter.getColour();
 
     } else if (roundNo == 3) {
@@ -47,6 +48,8 @@ public class Hard implements AI {
       } else {
         // Uses other strategy if lost last round
         this.colourGetter.setStrategy(switchStrategy);
+
+        // Changes the strategy to use for the next round
         Strategy switcher = this.switchStrategy;
         this.switchStrategy = this.lastUsedStrategy;
         this.lastUsedStrategy = switcher;
@@ -58,6 +61,7 @@ public class Hard implements AI {
 
   @Override
   public void updateStats(GameStats stats) {
+    // Updates the strategies with the latest game statistics
     this.stats = stats;
     this.avoidLastStrategy = new AvoidLastStrategy(stats);
     this.leastUsedStrategy = new LeastUsedStrategy(stats);

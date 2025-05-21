@@ -1,6 +1,5 @@
 package nz.ac.auckland.se281.engine;
 
-import nz.ac.auckland.se281.cli.Utils;
 import nz.ac.auckland.se281.difficulties.AI;
 import nz.ac.auckland.se281.difficulties.AIFactory;
 import nz.ac.auckland.se281.Main.Difficulty;
@@ -14,7 +13,7 @@ public class Game {
   private GameStats stats;
   private Human human;
   private Difficulty difficulty;
-  AI ai;
+  private AI ai;
 
   public Game() {}
 
@@ -87,18 +86,9 @@ public class Game {
     this.stats.addAiPoints(aiPoints);
     this.stats.addHumanPoints(humanPoints);
     this.stats.incrementCurrentRound();
+
     if (this.stats.getRoundNo() > this.numRounds) {
-      MessageCli.PRINT_PLAYER_POINTS.printMessage(this.human.getName(), this.stats.getHumanPoints());
-      MessageCli.PRINT_PLAYER_POINTS.printMessage(Game.AI_NAME, this.stats.getAiPoints());
-      MessageCli.PRINT_END_GAME.printMessage();
-      if (this.stats.getHumanPoints() > this.stats.getAiPoints()) {
-        MessageCli.PRINT_WINNER_GAME.printMessage(this.human.getName());
-        
-      } else if (this.stats.getHumanPoints() < this.stats.getAiPoints()) {
-        MessageCli.PRINT_WINNER_GAME.printMessage(Game.AI_NAME);
-      } else {
-        MessageCli.PRINT_TIE_GAME.printMessage();
-      }
+      this.announceWinner();
     }
   }
 
@@ -127,5 +117,27 @@ public class Game {
     return powerColour;
   }
 
+  // Displays the game over messages
+  private void announceWinner() {
+    // Prints the total points earned by each player and the game over message
+    MessageCli.PRINT_PLAYER_POINTS.printMessage(this.human.getName(), this.stats.getHumanPoints());
+    MessageCli.PRINT_PLAYER_POINTS.printMessage(Game.AI_NAME, this.stats.getAiPoints());
+    MessageCli.PRINT_END_GAME.printMessage();
+
+    if (this.stats.getHumanPoints() > this.stats.getAiPoints()) {
+      // Prints for the human winning if they have more points than the AI
+      MessageCli.PRINT_WINNER_GAME.printMessage(this.human.getName());
+      
+    } else if (this.stats.getHumanPoints() < this.stats.getAiPoints()) {
+      // Prints for the AI winning if they have more points than the human
+      MessageCli.PRINT_WINNER_GAME.printMessage(Game.AI_NAME);
+
+    } else {
+      // Prints for a tie if both players have the same number of points
+      MessageCli.PRINT_TIE_GAME.printMessage();
+    }
+   
+    this.gameStarted = false;
+  }
 }
 
