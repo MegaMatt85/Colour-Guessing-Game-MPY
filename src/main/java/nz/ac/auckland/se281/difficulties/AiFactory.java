@@ -4,18 +4,18 @@ import nz.ac.auckland.se281.Main.Difficulty;
 
 public class AiFactory {
   
-  public static Ai createAI(Difficulty difficulty) {
+  public static Ai createAi(Difficulty difficulty) {
     // Returns the respective AI instance depending on the difficulty chosen
     switch (difficulty) {
       case EASY:
-        EasyAi easyAI = new EasyAi();
-        return easyAI;
+        EasyAi easyAi = new EasyAi();
+        return easyAi;
       case MEDIUM:
-        MediumAi mediumAI = new MediumAi();
-        return mediumAI;
+        MediumAi mediumAi = new MediumAi();
+        return mediumAi;
       case HARD:
-        HardAi hardAI = new HardAi();
-        return hardAI;
+        HardAi hardAi = new HardAi();
+        return hardAi;
     }
 
     return null;

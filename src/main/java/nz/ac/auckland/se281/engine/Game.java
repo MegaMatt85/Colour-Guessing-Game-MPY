@@ -1,10 +1,10 @@
 package nz.ac.auckland.se281.engine;
 
+import nz.ac.auckland.se281.cli.MessageCli;
 import nz.ac.auckland.se281.difficulties.Ai;
 import nz.ac.auckland.se281.difficulties.AiFactory;
-import nz.ac.auckland.se281.Main.Difficulty;
 import nz.ac.auckland.se281.model.Colour;
-import nz.ac.auckland.se281.cli.MessageCli;
+import nz.ac.auckland.se281.Main.Difficulty;
 
 public class Game {
   public static String AI_NAME = "HAL-9000";
@@ -20,7 +20,7 @@ public class Game {
     this.numRounds = numRounds;
     this.difficulty = difficulty;
     this.stats = new GameStats();
-    this.ai = AiFactory.createAI(this.difficulty);
+    this.ai = AiFactory.createAi(this.difficulty);
     this.gameStarted = true;
 
     // Displays a welcome message to the human
@@ -40,8 +40,8 @@ public class Game {
     MessageCli.START_ROUND.printMessage(this.stats.getRoundNo(), this.numRounds);
 
     // Recieves the AI's chosen and guessed colours
-    Colour clrChosenAI = this.ai.chooseColour();
-    Colour clrGuessedAI = this.ai.guessColour();
+    Colour clrChosenAi = this.ai.chooseColour();
+    Colour clrGuessedAi = this.ai.guessColour();
 
     // Recieves the human's chosen and guessed colours
     this.human.askColours();
@@ -49,7 +49,7 @@ public class Game {
     Colour clrGuessedHuman = this.human.getGuessedColour();
 
     // Displays the human's and AI's move info
-    MessageCli.PRINT_INFO_MOVE.printMessage(AI_NAME, clrChosenAI, clrGuessedAI);
+    MessageCli.PRINT_INFO_MOVE.printMessage(AI_NAME, clrChosenAi, clrGuessedAi);
     MessageCli.PRINT_INFO_MOVE.printMessage(
         this.human.getName(), clrChosenHuman, clrGuessedHuman);
 
@@ -59,7 +59,7 @@ public class Game {
     int aiPoints = 0;
 
     // Allocates points earned this round to the AI and the human
-    if (clrGuessedHuman.equals(clrChosenAI)) {
+    if (clrGuessedHuman.equals(clrChosenAi)) {
       // Gives the human a point if they guess the AI's chosen colour
       humanPoints++;
       if (clrGuessedHuman.equals(powerColour)) {
@@ -67,10 +67,10 @@ public class Game {
         humanPoints += 2;
       }
     }
-    if (clrGuessedAI.equals(clrChosenHuman)) {
+    if (clrGuessedAi.equals(clrChosenHuman)) {
       // Gives the AI a point if they guess the human's chosen colour
       aiPoints++;
-      if (clrGuessedAI.equals(powerColour)) {
+      if (clrGuessedAi.equals(powerColour)) {
         // Gives the AI 2 more points if they guess the power colour
         aiPoints += 2;
       }
